@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 
-<title>COMP 171 Gym</title>
+<title>COMP 171 Final</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..900&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
@@ -199,16 +199,17 @@ h3.sect{font:600 12px/1.2 var(--body);text-transform:uppercase;letter-spacing:.0
 .tile .btn{padding:7px 10px;font-size:12.5px}
 details summary{cursor:pointer;font-weight:600}
 @media (prefers-reduced-motion:no-preference){.fade{animation:fade .25s ease-out}@keyframes fade{from{opacity:.4;transform:translateY(3px)}to{opacity:1;transform:none}}}
+@media print{header.top,nav.tabs,.btn{display:none!important}body{background:#fff}}
 </style>
 
 <header class="top">
   <div class="wrap">
     <div class="brand">
-      <h1>COMP 171 <b>Gym</b></h1>
+      <h1>COMP 171 <b>Final</b></h1>
       <span class="chip" id="countdown">Final · Fri Dec 11</span>
     </div>
     <nav class="tabs" role="tablist" id="tabs">
-      <button role="tab" data-tab="home">Home</button>
+      <button role="tab" data-tab="home">Final plan</button>
       <button role="tab" data-tab="learn">Learn</button>
       <button role="tab" data-tab="fx">Functions</button>
       <button role="tab" data-tab="trace">Trace Lab</button>
@@ -3470,6 +3471,154 @@ main()`,rows:[
 TRT.q10csr='lists2d';
 TX.push({id:"q10dbl",name:"doubleMatrix",src:"Quiz 10 Q3",prompt:"doubleMatrix(mat) doubles every number IN the 2D list it is given (a side effect) and returns nothing. Rows can be different lengths.",cases:["Barr's example [[5, 12, 6], [-9, -7], [4, 6, 4, 5]] → [[10, 24, 12], [-18, -14], [8, 12, 8, 10]]","returns None","an empty row stays []","one cell [[0]] stays [[0]]"],model:"def doubleMatrix(mat):\n    '''\n    Doubles every number in a 2D list, in place (side effect)\n    :param mat: a list of lists of numbers; it is changed\n    :return: None\n    '''\n    pass\n\ndef test_doubleMatrix():\n    print(\"------------ test_doubleMatrix ------------\")\n    # typical: Barr's example with rows of different lengths\n    mat = [[5, 12, 6], [-9, -7], [4, 6, 4, 5]]\n    doubleMatrix(mat)\n    if mat == [[10, 24, 12], [-18, -14], [8, 12, 8, 10]]:\n        print(\"PASS\")\n    else:\n        print(\"FAIL: got\", mat)\n    # it returns nothing\n    result = doubleMatrix([[1]])\n    if result == None:\n        print(\"PASS\")\n    else:\n        print(\"FAIL: expected None, got\", result)\n    # edge: an empty row stays empty\n    mat = [[], [3]]\n    doubleMatrix(mat)\n    if mat == [[], [6]]:\n        print(\"PASS\")\n    else:\n        print(\"FAIL: expected [[], [6]], got\", mat)\n\ndef main():\n    test_doubleMatrix()\n\nmain()",body:"    for i in range(len(mat)):\n        for j in range(len(mat[i])):\n            mat[i][j] = mat[i][j] * 2",warn:"The 'returns None' test passes with a stub, because pass returns None. The other two should FAIL until you write the body."});
 TXT.q10dbl='lists2d';
+
+/* ================= FINAL EDITION (GitHub copy only, built Mon Dec 7) ================= */
+/* ---- Reading a file: Barr's practice final Q8 ---- */
+TNAME.files='Reading a file';
+TOPICS.push(['files','Reading a file']);
+LORDER.push('files');
+L.files={title:'Reading a file: scores.txt (practice final Q8)',src:'Barr\'s practice final Q8 and his readfile function. Every output below was checked by running it in Python on Barr\'s example file.',html:`
+<p>Barr gives you <code>readfile</code>. Your job is to turn its lines into numbers and average them.</p>
+${pre(`def readfile(FILENAME):
+    f = open(FILENAME, "r")
+    lines = f.readlines()     # a LIST of strings, one per line
+    f.close()
+    return lines`)}
+<h4>Step 1: what readfile gives you</h4>
+<p>For Barr's file, <code>lines[0]</code> is the string <code>'9 7   10  5\\n'</code>: text, still with the newline at the end. You can't do maths on it yet.</p>
+<h4>Step 2: split() the line, then float() each piece</h4>
+${pre(`"9 7   10  5\\n".split()    # ['9', '7', '10', '5']  any run of spaces, and the \\n, are dropped
+float("6.5")                # 6.5   use float, not int: scores like 6.5 exist
+"9" + "1"                   # '91'  strings join; convert BEFORE you add`)}
+<h4>Step 3: build a 2D list (one row per quiz)</h4>
+${pre(`def lines_to_grid(lines):
+    grid = []
+    for line in lines:
+        row = []
+        for word in line.split():
+            row.append(float(word))
+        if len(row) > 0:          # skip blank lines
+            grid.append(row)
+    return grid
+
+# Barr's file gives
+# [[9.0, 7.0, 10.0, 5.0], [8.0, 6.5, 9.0, 10.0], [7.0, 6.5, 4.5, 7.5]]`)}
+<h4>Step 4: average a row (a quiz) or a column (a student)</h4>
+${pre(`def average(nums):
+    total = 0
+    for n in nums:
+        total = total + n
+    return total / len(nums)
+
+for r in range(len(grid)):                       # each quiz = a ROW
+    print("Quiz " + str(r + 1) + ": " + str(average(grid[r])))
+# Quiz 1: 7.75   Quiz 2: 8.375   Quiz 3: 6.375   overall: 7.5`)}
+<p>A student's average goes <b>down a column</b>: column on the outside, rows on the inside, exactly like <a href="#" data-go="fx:g_colsum">col_sums</a>. Student 1 is (9 + 8 + 7) / 3 = 8.0.</p>
+<h4>What Q8 grades</h4>
+<ul class="gotcha"><li>A full program with <code>main()</code> and <b>at least 2 functions besides main and readfile</b>, each with a docstring.</li>
+<li>It must work for <b>any</b> number of lines and scores, so loop with <code>len()</code> and never hardcode 3 or 4.</li>
+<li>The full model answer and rubric are in Exams → Barr's practice final, part 8.</li></ul>
+<h4>Common mistakes</h4>
+<ul class="gotcha"><li>Averaging the strings: <code>sum(line.split())</code> crashes. Convert with float() first.</li>
+<li><code>int("6.5")</code> crashes with ValueError. Use float().</li>
+<li>Splitting on <code>" "</code>: <code>"10  5".split(" ")</code> gives an empty string between the two spaces. Use <code>split()</code> with nothing inside.</li></ul>`};
+BANK.push(
+{id:'fin01',t:'files',d:1,k:'mc',q:'lines = f.readlines()\nWhat type is lines?',ch:['str','list of strings','list of floats','2D list of numbers'],a:1,ex:'readlines() gives a list with one STRING per line, newline included. You still have to split() and float() them.',acc:[]},
+{id:'fin02',t:'files',d:1,k:'short',q:'What does this evaluate to?\n"9 7   10  5\\n".split()',a:"['9', '7', '10', '5']",ex:'split() with no argument splits on any run of whitespace and drops the newline. The pieces are still strings.',acc:[]},
+{id:'fin03',t:'files',d:2,k:'mc',q:'Which line turns the piece "6.5" into a number you can add?',ch:['int("6.5")','float("6.5")','"6.5" + 0','str(6.5)'],a:1,ex:'int("6.5") crashes (ValueError) because int() can\'t read a decimal point. float() works.',acc:[]},
+{id:'fin04',t:'files',d:2,k:'out',q:'What is printed?',code:'line = "8 6.5 9 10"\ntotal = 0\nfor w in line.split():\n    total = total + float(w)\nprint(total / len(line.split()))',a:'8.375',ex:'8 + 6.5 + 9 + 10 = 33.5, and 33.5 / 4 = 8.375. That\'s Quiz 2\'s average in Barr\'s example.',acc:[]},
+{id:'fin05',t:'files',d:2,k:'mc',q:'grid has one ROW per quiz and one COLUMN per student. Which loop gives student c\'s average?',ch:['average(grid[c])','for r in range(len(grid)): total += grid[r][c]   (then / len(grid))','for x in grid[0]: total += x','average(grid)'],a:1,ex:'A student runs DOWN a column, so you hold c fixed and change r. average(grid[c]) would be a quiz (a row).',acc:[]}
+);
+UNITS.push({wk:99,title:'Final mix: your weak spots',topics:['myq','lists2d','strings','forrange','dicts','dicts2','files','side','types'],work:'Final · Fri Dec 11, 1:30 – 4:00 pm · Textor 103',sheet:'Built from your graded quizzes and Barr\'s practice final'});
+
+/* ---- Final HQ: replaces the weekly Home ---- */
+const FINAL_AT=Date.UTC(2026,11,11,18,30); /* Fri Dec 11, 1:30 pm Eastern = 18:30 UTC */
+const FPLAN=[
+ {d:'2026-12-07',day:'Mon Dec 7',when:'tonight',tasks:[
+  ['Read My quiz mistakes (all 5 sections)','learn:myq',20],
+  ['Drill: my mistakes quiz until 12+ right in a row','quiz:myq',20],
+  ['Trace Quiz 10 csr on paper, then check it','trace:q10csr',15]]},
+ {d:'2026-12-08',day:'Tue Dec 8',when:'',tasks:[
+  ['Barr\'s practice final parts 1–4a, timed, then grade','bf',60],
+  ['2D lists: step through double_grid and make_grid on the board','fx:g_double',15],
+  ['TDD Lab: write doubleMatrix yourself','tdd:q10dbl',15],
+  ['Dictionaries + Dictionaries: more, then their quiz','learn:dicts',30]]},
+ {d:'2026-12-09',day:'Wed Dec 9',when:'',tasks:[
+  ['Barr\'s practice final parts 4b–8, then grade with the rubrics','bf',75],
+  ['Reading a file: scores.txt walkthrough','learn:files',20],
+  ['for ↔ while rewrites: for & range lesson','learn:forrange',15],
+  ['Strings: slicing quiz (Quiz 7 lost 3 points here)','quiz:strings',15]]},
+ {d:'2026-12-10',day:'Thu Dec 10',when:'',tasks:[
+  ['Mock Final, one straight 2.5-hour sitting','final',150],
+  ['Redo every part you scored under 70%','exams',45],
+  ['Final mix quiz: your weak spots','quiz:unit99',20]]},
+ {d:'2026-12-11',day:'Fri Dec 11',when:'before 1:30 pm',tasks:[
+  ['Read the one-page sheet below (nothing new today)','#sheet',15],
+  ['Gotchas lesson','learn:gotchas',10],
+  ['Warm-up: 10 questions of Final mix','quiz:unit99',15]]}];
+const FPAPER=[
+ ['1','Value and type after each line','9','types','Quiz 2: write the VALUE, / gives a float'],
+ ['2','Value and type: lists, 2D lists, strings, dictionaries','12','lists','one index into a 2D list = a row; KeyError vs IndexError'],
+ ['3','Stack trace, show the output','8','ifs','one frame per call; write each variable once'],
+ ['4a','2D list trace with a side effect','6','lists2d','Quiz 10 csr is the same idea'],
+ ['4b','Docstrings for two functions','6','func','say what it returns, and if it changes its argument'],
+ ['5','while → for rewrite','10','forrange','range(start, stop, step) and delete the update line'],
+ ['6','for → while rewrite','10','while','start before, test in while, step at the END of the body'],
+ ['7a/7b','Write a list function + its test function','15','lists','new list, leftovers, PASS/FAIL tests'],
+ ['8','Read scores.txt and average it','15','files','split(), float(), rows vs columns']];
+function finalTick(){const el=document.getElementById('fcount');if(!el)return;const ms=FINAL_AT-Date.now();
+  if(ms<=0){el.innerHTML='<span class="n">✓</span><span class="u">final started</span>';return;}
+  const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);
+  el.innerHTML=`<span class="n">${d}<small style="font-size:28px">d</small> ${h}<small style="font-size:28px">h</small></span><span class="u">${m} min · until 1:30 pm Fri</span>`;}
+setInterval(finalTick,30000);
+R.home=function(){
+  S.final=S.final||{};
+  const today=etToday();
+  const all=topicStats(); const weak=all.filter(x=>x.weak);
+  const tasks=FPLAN.flatMap(d=>d.tasks.map((t,i)=>d.d+'#'+i)); const done=tasks.filter(k=>S.final[k]).length;
+  const bfS=(()=>{const e=S.exams.bf;if(!e||!e.graded)return null;let t=0;EX.bf.parts.forEach((p,pi)=>{const v=parseFloat(e.score['bf-'+pi]);if(!isNaN(v))t+=Math.min(v,p.pts);});return t;})();
+  const fS=(()=>{const e=S.exams.final;if(!e||!e.graded)return null;let t=0;EX.final.parts.forEach((p,pi)=>{const v=parseFloat(e.score['final-'+pi]);if(!isNaN(v))t+=Math.min(v,p.pts);});return t;})();
+  const link=(g)=>g==='#sheet'?'href="#sheet" onclick="document.getElementById(\'sheet\').scrollIntoView({behavior:\'smooth\'});return false;"':`href="#" data-go="${g}"`;
+  $('#main').innerHTML=`<div class="stack fade">
+  <section class="sheet hero"><div class="herogrid"><div class="count" id="fcount"></div>
+   <div><h2 style="margin:0 0 4px">COMP 171 Final</h2>
+   <p style="margin:0 0 6px"><b>Fri Dec 11, 1:30 – 4:00 pm · Textor 103</b> · 2.5 hours · 30% of your grade · cumulative</p>
+   <p class="small muted" style="margin:0 0 10px">The syllabus says the final has questions similar to the quizzes, just more of them. Barr's own practice final (posted Dec 1) is the best preview, so this page is built around it. Double-check the date and room on Canvas.</p>
+   <div class="row"><a class="btn primary" ${link('bf')}>Barr's practice final</a><a class="btn" ${link('learn:myq')}>My quiz mistakes</a><a class="btn" ${link('quiz:unit99')}>Final mix quiz</a><a class="btn ghost" ${link('#sheet')}>One-page sheet</a></div></div></div></section>
+  <div class="statgrid">
+   <a class="stat" ${link('bf')}><span class="k">Barr's practice final</span><span class="v">${bfS==null?'—':bfS+'/91'}</span><span class="s">${bfS==null?'not graded yet':'last graded score'}</span></a>
+   <a class="stat" ${link('final')}><span class="k">Mock Final</span><span class="v">${fS==null?'—':fS+'/100'}</span><span class="s">${fS==null?'not taken yet':'last graded score'}</span></a>
+   <div class="stat"><span class="k">Plan</span><span class="v">${done}/${tasks.length}</span><span class="s">tasks ticked off</span></div>
+   <a class="stat" ${link('quiz')}><span class="k">Quiz accuracy</span><span class="v">${(()=>{const t=all.reduce((a,x)=>a+x.tot,0),r=all.reduce((a,x)=>a+x.r,0);return t?Math.round(100*r/t)+'%':'—';})()}</span><span class="s">${weak.length?'red: '+weak.slice(0,3).map(x=>x.n).join(', '):'no red topics yet'}</span></a>
+  </div>
+  <h3 class="sect">The plan: Mon Dec 7 → Fri Dec 11</h3>
+  ${FPLAN.map(d=>{const isT=d.d===today,past=d.d<today;return `<section class="sheet day ${isT?'today':''}" style="${past&&!isT?'opacity:.6':''}"><div class="date">${d.day}<span>${isT?'TODAY':''}${d.when?(isT?' · ':'')+d.when:''}</span></div><div>${d.tasks.map((t,i)=>{const k=d.d+'#'+i,on=!!S.final[k];return `<div class="task ${on?'done':''}"><input type="checkbox" data-fk="${k}" ${on?'checked':''} aria-label="${esc(t[0])}"><span class="mins">${t[2]}m</span><span class="txt">${esc(t[0])}</span><a class="go" ${link(t[1])}>Open →</a></div>`;}).join('')}</div></section>`;}).join('')}
+  <h3 class="sect">The paper: Barr's practice final, part by part</h3>
+  <section class="sheet"><div class="twrap"><table class="expr"><thead><tr><th>Part</th><th>What it asks</th><th>Pts</th><th>Watch for</th><th></th></tr></thead><tbody>
+  ${FPAPER.map(p=>`<tr><td>${p[0]}</td><td style="font-family:var(--body);white-space:normal">${esc(p[1])}</td><td>${p[2]}</td><td class="small">${esc(p[4])}</td><td><a ${link('learn:'+p[3])}>${esc(TNAME[p[3]]||p[3])}</a></td></tr>`).join('')}</tbody></table></div>
+  <p class="small muted" style="margin:8px 0 0">Barr gave points only for parts 5, 6 and 7; the other point values are the Gym's estimates.</p></section>
+  <h3 class="sect">Your weak spots, from your graded quizzes</h3>
+  <div class="tiles">
+   <div class="tile weak"><span class="tw">Quiz 10 · 6.5/10</span><span class="tt">2D lists</span><span class="small muted">mat[r][c] is one number; doubleMatrix needs a nested loop that writes back</span><div class="row" style="margin-top:6px"><a class="btn" ${link('learn:lists2d')}>Lesson</a><a class="btn" ${link('quiz:lists2d')}>Quiz</a></div></div>
+   <div class="tile weak"><span class="tw">Quiz 7 · 7/10</span><span class="tt">Strings & range</span><span class="small muted">one index = one char; slice stop is left out; for loops don't need i = i + 3</span><div class="row" style="margin-top:6px"><a class="btn" ${link('learn:strings')}>Lesson</a><a class="btn" ${link('quiz:strings')}>Quiz</a></div></div>
+   <div class="tile"><span class="tw">Quiz 2 · 8.5/10</span><span class="tt">Values & types</span><span class="small muted">write 10.0, not d + 4.0; / always gives a float</span><div class="row" style="margin-top:6px"><a class="btn" ${link('learn:types')}>Lesson</a><a class="btn" ${link('quiz:types')}>Quiz</a></div></div>
+   <div class="tile"><span class="tw">Quiz 2, 4, 10</span><span class="tt">Trace format</span><span class="small muted">each variable once, cross out old values, include the parameters, lists in the heap</span><div class="row" style="margin-top:6px"><a class="btn" ${link('trace:q10csr')}>Trace</a><a class="btn" ${link('fx:q10_csr')}>Board</a></div></div>
+   <div class="tile"><span class="tw">New since Quiz 10</span><span class="tt">Dictionaries & files</span><span class="small muted">both are on Barr's practice final</span><div class="row" style="margin-top:6px"><a class="btn" ${link('learn:dicts')}>Dicts</a><a class="btn" ${link('learn:files')}>Files</a></div></div>
+  </div>
+  <section class="sheet" id="sheet"><div class="lessonhead"><h3>One-page sheet: read this Friday morning</h3><button class="btn ghost" onclick="window.print()">Print</button></div>
+  <div class="grid2" style="margin-top:8px">
+   <div><h4>Values & types</h4><ul class="gotcha"><li>Write the stored VALUE: <code>f = 6 + 4.0</code> → <b>10.0</b> float.</li><li><code>/</code> → float always. <code>//</code> floors, <code>%</code> remainder.</li><li><code>int(-4.2)</code> → -4 (chops). <code>int("6.5")</code> crashes.</li><li>Quotes = str: <code>"False" == False</code> → False.</li></ul>
+   <h4>Strings & lists</h4><ul class="gotcha"><li>Count from 0. One index = one item. Slice <code>[a:b]</code> stops BEFORE b.</li><li><code>s[len(s)-1]</code> is the last item.</li><li><code>mat[r][c]</code> = one number; <code>mat[r]</code> = a whole row.</li><li><code>len(mat)</code> rows, <code>len(mat[r])</code> columns.</li></ul>
+   <h4>Dictionaries & files</h4><ul class="gotcha"><li><code>d[key]</code>, never by position. Missing key → KeyError; <code>d.get(k, 0)</code> is safe.</li><li><code>readlines()</code> → list of strings; <code>split()</code> then <code>float()</code>.</li></ul></div>
+   <div><h4>Loops</h4><ul class="gotcha"><li>while → for: <code>for i in range(start, stop, step):</code> and DELETE the update line.</li><li>for → while: <code>i = start</code> before, <code>while i &lt; stop:</code>, <code>i = i + step</code> at the END of the body.</li><li>range's stop is never reached: <code>range(10, -11, -2)</code> ends at -10.</li></ul>
+   <h4>Side effects</h4><ul class="gotcha"><li><code>lst[i] = …</code>, <code>.append</code> and <code>mat[r][c] = …</code> change the caller's list.</li><li><code>x = x * 2</code> in a for-each loop changes nothing.</li><li>No return statement → returns None.</li></ul>
+   <h4>Barr's trace table</h4><ul class="gotcha"><li>One frame per call, newest on top, parameters first.</li><li>Each variable ONCE; cross out old values on the same row.</li><li>Lists: the value is an address → heap box. Same list = same address.</li><li>Write the output exactly, spaces included.</li></ul>
+   <h4>Writing code</h4><ul class="gotcha"><li>Header + docstring (:param, :return) + body.</li><li>Tests: typical, boundary, empty; print PASS / FAIL.</li><li><code>==</code> in conditions, never <code>=</code>.</li></ul></div></div></section>
+  ${weak.length?`<section class="sheet"><h3>Red in the Gym right now</h3><p class="small muted">Topics under 70% in your quiz history here.</p><div class="row">${weak.map(x=>`<a class="btn" ${link('quiz:'+x.k)}>${esc(x.n)}</a>`).join('')}</div></section>`:''}
+  </div>`;
+  finalTick();
+  $$('[data-fk]').forEach(cb=>cb.onchange=()=>{S.final[cb.dataset.fk]=cb.checked;save();R.home();});
+};
 
 /* boot */
 const h=(location.hash||'').slice(1); go(R[h]&&h!=='plan_old'?h:'home');
